@@ -1,0 +1,70 @@
+1. Why is MVVM important? Which files represent Model, which files represent
+View, and which files represent ViewModel?
+2. In Part 1, you implemented Data Binding, why is this more efficient than using
+the normal method?
+3. In Part 2, you implemented the Singleton Pattern, why is this important?
+4. In Part 2 & 3, you implemented the Repository Pattern, why is this important?
+5. In part 3, you implemented the Worker Manager, is there another way to refresh
+your database with the latest data other than using Worker
+
+Answer
+1. 
+MVVM is important because it separates logic, UI, and data, making the project easier to maintain, test, and scale.
+With MVVM, the UI does not directly handle logic — instead the ViewModel does. This reduces bugs and makes the app more modular.
+
+Model 
+
+These are files that represent data, API services, and database objects.
+
+- Movie.kt
+- MovieDatabase.kt
+- MovieDao.kt
+- MovieService.kt
+- MovieRepository.kt (part of data layer)
+
+View 
+
+These are files that involve XML layouts and Activities/Fragments.
+
+- activity_main.xml
+- view_movie_item.xml
+- MainActivity.kt
+- DetailsActivity.kt
+
+ViewModel 
+
+Handles business logic and prepares data for the UI.
+
+- MovieViewModel.kt
+
+2. 
+
+using Data Binding is more efficient because:
+- No need to use findViewById
+It reduces boilerplate code and lowers the chance of null pointer errors.
+- UI updates automatically when ViewModel data changes
+You don't have to manually refresh the RecyclerView or TextViews.
+- It directly binds UI → ViewModel
+This makes the code cleaner and reduces logic inside Activity so your Activity becomes very light.
+- Better performance
+Data binding avoids repeated UI lookups and ensures lifecycle-safe updates.
+
+3
+. 
+- Prevents multiple instances of the database (which causes crashes)
+- Reduces memory usage
+- Ensures one source of truth
+- Makes your Repository accessible throughout the app
+
+4. 
+- ViewModel does NOT care where data comes from (API or Room)
+- Centralized place for all data logic
+- Easy to modify data source in the future
+- Clean architecture — ViewModel only focuses on exposing data, not fetching
+
+5. 
+- Manual refresh = User taps a “Refresh” button → fetch new API data → update database.
+- App Startup Refresh = Fetch API data every time the app launches.
+- Lifecycle Refresh = fetch on onResume() & onStart()
+- Foreground Service = Useful if you need continuous syncing (not recommended for simple apps).
+- AlarmManager = Schedule refreshes, but WorkManager is more reliable
